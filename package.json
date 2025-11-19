@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "axios": "^1.12.2",
+    "firebase": "^12.5.0",
+    "framer-motion": "^12.23.24",
+    "qrcode.react": "^4.2.0",
+    "react-router-dom": "^7.9.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.16",
+    "@types/qrcode.react": "^1.0.5",
+    "autoprefixer": "^10.4.21"
+  }
+}

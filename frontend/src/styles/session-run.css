@@ -1,0 +1,209 @@
+/* ===============================
+   SessionRun — Style Layer
+   =============================== */
+
+/* === カラートークン（共通ベース）=== */
+:root {
+  --color-bg-gradient-from: #f9fafc;
+  --color-bg-gradient-to: #eef4fb;
+  --color-blue-main: #2563eb;
+  --color-blue-light: #e2eaff;
+  --color-blue-deep: #1d4ed8;
+  --color-accent: #ffb100;
+  --color-accent-hover: #ffca47;
+  --color-danger: #ef4444;
+  --color-text-main: #1e293b;
+  --color-text-sub: #64748b;
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --radius-card: 1rem;
+  --transition-base: 0.25s ease-out;
+  --font-main: "Segoe UI", "Noto Sans JP", system-ui, sans-serif;
+}
+
+/* === ページ全体 === */
+.session-run-page {
+  min-height: 100%;
+  background: linear-gradient(
+    to bottom,
+    var(--color-bg-gradient-from),
+    var(--color-bg-gradient-to)
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem 1rem 4rem;
+  font-family: var(--font-main);
+  transition: background 0.5s ease-in-out;
+}
+
+/* === ヘッダー === */
+.run-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 56rem;
+  margin-bottom: 1.5rem;
+}
+.run-header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+.run-header p {
+  font-size: 0.9rem;
+  color: var(--color-text-sub);
+}
+
+/* === 終了ボタン === */
+.btn-destructive {
+  background-color: var(--color-danger);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  transition: transform var(--transition-base),
+    background-color var(--transition-base);
+}
+.btn-destructive:hover {
+  background-color: #dc2626;
+  transform: scale(1.05);
+}
+
+/* === タイマー === */
+.run-timer {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  transition: color 0.3s ease-out;
+}
+.run-timer.warning {
+  color: var(--color-danger);
+  animation: pulseTimer 1s ease-in-out infinite;
+}
+@keyframes pulseTimer {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* === カード === */
+.run-card {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  max-width: 56rem;
+  width: 100%;
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+.run-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* === 単語表示領域 === */
+.word-list {
+  height: 16rem;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background-color: #f8fafc;
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-content: flex-start;
+  scroll-behavior: smooth;
+}
+.word-item {
+  background-color: var(--color-blue-light);
+  color: var(--color-blue-main);
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.15);
+  animation: wordAppear 0.4s var(--transition-base);
+}
+@keyframes wordAppear {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* === 入力エリア === */
+.input-area {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.input-area input {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  transition: border var(--transition-base), box-shadow var(--transition-base);
+}
+.input-area input:focus {
+  outline: none;
+  border-color: var(--color-blue-main);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+.input-area input:disabled {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+}
+
+/* === 送信ボタン === */
+.btn-send {
+  background-color: var(--color-blue-main);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  transition: transform var(--transition-base), background-color var(--transition-base);
+}
+.btn-send:hover {
+  background-color: var(--color-blue-deep);
+  transform: scale(1.05);
+}
+.btn-send:disabled {
+  opacity: 0.6;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* === アニメーション・マイクロインタラクション === */
+button:hover svg {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-out;
+}
+button:active {
+  transform: scale(0.98);
+}
+
+/* === スクロールバーの調整 === */
+.word-list::-webkit-scrollbar {
+  width: 8px;
+}
+.word-list::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.3);
+  border-radius: 4px;
+}
+.word-list::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.5);
+}

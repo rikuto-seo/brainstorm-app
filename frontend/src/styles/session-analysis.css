@@ -1,0 +1,238 @@
+/* ===============================
+   SessionAnalysis — Style Layer
+   =============================== */
+
+/* === カラーパレット === */
+:root {
+  --color-bg-start: #e3f2fd;
+  --color-bg-end: #f9fbe7;
+  --color-panel-bg: rgba(255, 255, 255, 0.85);
+  --color-panel-border: rgba(0, 0, 0, 0.05);
+  --color-text-main: #1e293b;
+  --color-text-sub: #64748b;
+  --color-blue: #1565c0;
+  --color-blue-hover: #0d47a1;
+  --color-green: #2e7d32;
+  --color-orange: #f57c00;
+  --color-gray: #9e9e9e;
+  --color-navy: #1976d2;
+  --shadow-panel: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --radius-base: 0.75rem;
+  --transition-base: 0.3s ease-out;
+  --font-main: "Segoe UI", "Noto Sans JP", system-ui, sans-serif;
+}
+
+/* === 全体レイアウト === */
+.analysis-page {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  background: radial-gradient(
+    circle at center,
+    var(--color-bg-start) 0%,
+    var(--color-bg-end) 100%
+  );
+  overflow: hidden;
+  font-family: var(--font-main);
+  color: var(--color-text-main);
+  user-select: none;
+  transition: background 1s ease;
+}
+
+/* === 情報パネル（ヘッダー左） === */
+.analysis-header {
+  position: absolute;
+  top: 2%;
+  left: 5%;
+  background-color: var(--color-panel-bg);
+  border: 1px solid var(--color-panel-border);
+  border-radius: var(--radius-base);
+  padding: 0.8rem 1rem;
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(8px);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+.analysis-header:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+.analysis-header h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+.analysis-header p {
+  font-size: 0.85rem;
+  color: var(--color-text-sub);
+  margin: 0;
+}
+
+/* === 平均距離パネル（右上） === */
+.analysis-metric {
+  position: absolute;
+  top: 2%;
+  right: 5%;
+  background-color: var(--color-panel-bg);
+  border-radius: var(--radius-base);
+  border: 1px solid var(--color-panel-border);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(6px);
+  color: var(--color-text-main);
+}
+
+/* === 単語要素（デザイン強化版）=== */
+.word-point {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text-main);
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 9999px;
+  padding: 0.3rem 0.8rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(6px);
+  transition: 
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+}
+
+/* ホバー時にふわっと浮くアニメーション */
+.word-point:hover {
+  transform: translate(-50%, -50%) scale(1.15);
+  background: var(--color-blue-light);
+  color: var(--color-blue-hover);
+  box-shadow: 0 6px 16px rgba(21, 101, 192, 0.25);
+  font-weight: 600;
+  text-shadow: 0 1px 4px rgba(21, 101, 192, 0.2);
+}
+
+/* === 出現時の軽いポップアニメーション === */
+@keyframes popInWord {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.8);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -52%) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Framer Motionと競合しない軽い初期感 */
+.word-point {
+  animation: popInWord 0.5s ease-out;
+}
+
+/* === 色のランダムバリエーションを与えたい場合 === */
+.word-point[data-index*="0"] {
+  background: rgba(229, 246, 255, 0.85);
+}
+.word-point[data-index*="1"] {
+  background: rgba(240, 255, 240, 0.85);
+}
+.word-point[data-index*="2"] {
+  background: rgba(255, 249, 230, 0.85);
+}
+.word-point[data-index*="3"] {
+  background: rgba(255, 235, 238, 0.85);
+}
+
+
+/* === コントロールパネル（右下 or 左下） === */
+.analysis-controls {
+  position: absolute;
+  bottom: 2%;
+  left: 3%;
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* === ボタン群 === */
+.analysis-btn {
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.analysis-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.analysis-btn:active {
+  transform: scale(0.97);
+}
+
+/* ボタン色指定 */
+.btn-play {
+  background-color: var(--color-green);
+}
+.btn-play:hover {
+  background-color: #1b5e20;
+}
+.btn-pause {
+  background-color: var(--color-orange);
+}
+.btn-pause:hover {
+  background-color: #ef6c00;
+}
+.btn-reset {
+  background-color: var(--color-gray);
+}
+.btn-reset:hover {
+  background-color: #757575;
+}
+.btn-back {
+  background-color: var(--color-navy);
+}
+.btn-back:hover {
+  background-color: #0d47a1;
+}
+
+/* === ツールチップ風タイトル === */
+.word-point[title] {
+  position: relative;
+}
+.word-point[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  top: -1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  animation: fadeTooltip 0.3s forwards ease-out;
+}
+
+@keyframes fadeTooltip {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -5px);
+  }
+}

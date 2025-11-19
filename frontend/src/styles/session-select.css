@@ -1,0 +1,177 @@
+/* ===============================
+   SessionSelect — Style Layer
+   =============================== */
+
+/* === カラートークン === */
+:root {
+  --color-bg-main: #f9fafc;
+  --color-bg-gradient-from: #f9fafc;
+  --color-bg-gradient-to: #eef4fb;
+  --color-accent: #ffb100;
+  --color-accent-hover: #ffca47;
+  --color-blue-main: #2563eb;
+  --color-blue-light: #e2eaff;
+  --color-text-main: #1e293b;
+  --color-text-sub: #64748b;
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --radius-card: 1rem;
+  --transition-base: 0.25s ease-out;
+  --font-main: "Segoe UI", "Noto Sans JP", system-ui, sans-serif;
+}
+
+/* === ベース === */
+body {
+  font-family: var(--font-main);
+  background: linear-gradient(
+    to bottom,
+    var(--color-bg-gradient-from),
+    var(--color-bg-gradient-to)
+  );
+  color: var(--color-text-main);
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* === 共通カード === */
+.card {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow var(--transition-base),
+    transform var(--transition-base);
+}
+.card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+/* === セッションリスト項目 === */
+.session-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background-color: #fff;
+  padding: 1rem;
+  width: 100%;
+  transition: background-color var(--transition-base),
+    box-shadow var(--transition-base), transform var(--transition-base);
+}
+.session-item:hover {
+  background-color: var(--color-blue-light);
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
+}
+.session-item .title {
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+.session-item .meta {
+  font-size: 0.875rem;
+  color: var(--color-text-sub);
+}
+
+/* === 新規作成フォーム === */
+.input-theme {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  transition: border var(--transition-base), box-shadow var(--transition-base);
+}
+.input-theme:focus {
+  border-color: var(--color-blue-main);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+  outline: none;
+}
+
+/* === ボタン === */
+.btn-primary {
+  background-color: var(--color-blue-main);
+  color: #fff;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: background-color var(--transition-base),
+    box-shadow var(--transition-base), transform var(--transition-base);
+}
+.btn-primary:hover {
+  background-color: #1d4ed8;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+  transform: translateY(-1px);
+}
+
+/* === 状態カラー === */
+.status-waiting {
+  background-color: #fef9c3;
+}
+.status-running {
+  background-color: #dcfce7;
+}
+.status-finished {
+  background-color: #e2e8f0;
+}
+
+/* === アニメーション === */
+@keyframes fadeScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.fade-scale-in {
+  animation: fadeScaleIn 0.4s var(--transition-base) both;
+}
+
+/* === マイクロインタラクション === */
+button:hover svg {
+  transform: scale(1.05);
+  transition: transform 0.2s ease-out;
+}
+button:active {
+  transform: scale(0.98);
+}
+
+/* === レイアウト補助（中央寄せ・レスポンシブ対応） === */
+.session-container {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    var(--color-bg-gradient-from),
+    var(--color-bg-gradient-to)
+  );
+
+  display: flex;
+  justify-content: center;  /* ← 横方向センター */
+  align-items: center;      /* ← 縦方向センター */
+  flex-direction: column;
+  box-sizing: border-box;
+
+  /* 画面サイズに応じた余白（中央でも窮屈にならない） */
+  padding: 4% 6%;
+}
+
+/* === コンテンツ中央ブロック === */
+.session-container > div {
+  width: 100%;
+  max-width: 800px;  /* デスクトップでの中央幅を制限 */
+  margin: 0 auto;
+  animation: fadeScaleIn 0.4s var(--transition-base) both;
+}
+
+/* 小さい画面では幅を広げる */
+@media (max-width: 768px) {
+  .session-container {
+    padding: 8% 5%;
+  }
+
+  .session-container > div {
+    max-width: 95%;
+  }
+}

@@ -1,0 +1,206 @@
+/* ===============================
+   SessionWaiting — Style Layer
+   =============================== */
+
+/* === カラートークン（SessionSelectと共通）=== */
+:root {
+  --color-bg-gradient-from: #f9fafc;
+  --color-bg-gradient-to: #eef4fb;
+  --color-blue-main: #2563eb;
+  --color-blue-light: #e2eaff;
+  --color-accent: #ffb100;
+  --color-accent-hover: #ffca47;
+  --color-success: #16a34a;
+  --color-text-main: #1e293b;
+  --color-text-sub: #64748b;
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --radius-card: 1rem;
+  --transition-base: 0.25s ease-out;
+  --font-main: "Segoe UI", "Noto Sans JP", system-ui, sans-serif;
+}
+
+/* === ページ背景 === */
+.session-waiting-page {
+  min-height: 100%;
+  background: linear-gradient(
+    to bottom,
+    var(--color-bg-gradient-from),
+    var(--color-bg-gradient-to)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  transition: background 0.5s ease-in-out;
+  font-family: var(--font-main);
+}
+
+/* === カード === */
+.waiting-card {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(8px);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+.waiting-card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+/* === タイトル・見出し === */
+.waiting-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  text-align: center;
+}
+.waiting-subtext {
+  color: var(--color-text-sub);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* === テーマ表示 === */
+.waiting-theme {
+  display: inline-block;
+  background-color: var(--color-blue-light);
+  color: var(--color-blue-main);
+  border-radius: 9999px;
+  padding: 0.4rem 1rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.15);
+  transition: transform 0.3s ease-out;
+}
+.waiting-theme:hover {
+  transform: scale(1.05);
+}
+
+/* === 制限時間設定エリア === */
+.waiting-timelimit {
+  text-align: center;
+  color: var(--color-text-sub);
+}
+.waiting-timelimit input {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.5rem;
+  text-align: center;
+  transition: box-shadow var(--transition-base), border var(--transition-base);
+}
+.waiting-timelimit input:focus {
+  outline: none;
+  border-color: var(--color-blue-main);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+
+/* === 参加者バッジ === */
+.participant-chip {
+  background-color: var(--color-blue-light);
+  color: var(--color-blue-main);
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  animation: fadeSlideIn 0.4s ease-out;
+}
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === ボタン === */
+.btn-outline,
+.btn-ghost,
+.btn-primary {
+  border-radius: 0.5rem;
+  transition: background-color var(--transition-base), transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+.btn-outline {
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: var(--color-text-main);
+}
+.btn-outline:hover {
+  background-color: var(--color-blue-light);
+  transform: scale(1.05);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-sub);
+}
+.btn-ghost:hover {
+  background-color: rgba(37, 99, 235, 0.05);
+}
+.btn-primary {
+  background-color: var(--color-blue-main);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+.btn-primary:hover {
+  background-color: #1d4ed8;
+  transform: scale(1.05);
+}
+
+/* === コピー成功アニメーション === */
+.copied-anim {
+  animation: popIn 0.3s ease-out;
+}
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* === ボタンの無効化時 === */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* === セクション区切り === */
+.waiting-section-divider {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+/* === モーダル風設定エリア === */
+.time-setting-modal {
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  padding: 1rem 1.5rem;
+  animation: fadeScaleIn 0.3s ease-out;
+}
+@keyframes fadeScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
