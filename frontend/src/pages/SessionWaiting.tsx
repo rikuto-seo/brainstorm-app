@@ -26,7 +26,7 @@ const ParticipantAvatar: React.FC<{ participant: Participant; currentUser: any }
 
     const fetchPhoto = async () => {
       try {
-        const docRef = doc(db, "users", participant.uid);
+        const docRef = doc(db, "users", participant.uid!);
         const snap = await getDoc(docRef);
         if (snap.exists()) {
           const data = snap.data();

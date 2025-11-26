@@ -33,7 +33,6 @@ export default function SessionRun() {
   const [words, setWords] = useState<Word[]>([]);
   const [timeLeft, setTimeLeft] = useState<number>(sessionTimeLimit);
   const [running, setRunning] = useState(false);
-  const [startTime, setStartTime] = useState<number | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -91,7 +90,6 @@ export default function SessionRun() {
   // --- サーバー送信 start_time に基づいてタイマーを同期開始 ---
   const startTimerFromServer = (serverStartTime: number, limit?: number) => {
     setRunning(true);
-    setStartTime(serverStartTime);
     const timeLimit = limit ?? sessionTimeLimit;
 
     if (timerRef.current) clearInterval(timerRef.current);
